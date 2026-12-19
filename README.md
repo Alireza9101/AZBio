@@ -2,6 +2,8 @@
 
 **آزمایشگاه تعاملی همانندسازی DNA** — شبیه‌سازی قاعده‌محور چنگال همانندسازی برای یوکاریوت (کروموزوم خطی، تلومر و تلومراز) و پروکاریوت (کروموزوم حلقوی، همانندسازی دوطرفه).
 
+🌐 **نسخهٔ آنلاین:** [alireza9101.github.io/AZBio](https://alireza9101.github.io/AZBio/) · **مخزن:** [github.com/Alireza9101/AZBio](https://github.com/Alireza9101/AZBio)
+
 > وضعیت: **همهٔ فازهای ۰ تا ۵ کامل شده‌اند.** محتوای آموزشی در حد **فصل ۱۶ کمبل (مبانی مولکولی وراثت)** نگه داشته شده است: ساختار DNA، مبدأ و چنگال همانندسازی، هلیکاز، توپوایزومراز، پروتئین‌های پوشانندهٔ تک‌رشته، پریماز، پرایمر RNA، سنتز پیشرو/پسرو، قطعات اوکازاکی، DNA polymerase I/III و Pol δ/ε، DNA ligase، تلومر و تلومراز. جزئیات پیشرفته‌تر (تنظیم چرخهٔ سلولی، کمپلکس‌های بارگذاری پیش از همانندسازی، مسیرهای ترمیم و تنظیم تومور) در روایت و پرسش‌ها نیامده‌اند.
 
 ## اجرا
@@ -14,6 +16,15 @@ npm run build     # بررسی نوع‌ها + بیلد تولیدی
 ```
 
 > اگر در PowerShell اجرای `npm` با خطای ExecutionPolicy متوقف شد، از `npm.cmd` استفاده کن.
+
+## انتشار روی GitHub Pages
+
+سایت به‌صورت خودکار روی [GitHub Pages](https://alireza9101.github.io/AZBio/) منتشر می‌شود:
+
+- با هر `git push` به شاخهٔ `main`، ورک‌فلوی `.github/workflows/deploy.yml` تست‌ها را اجرا می‌کند، پروژه را بیلد می‌کند و خروجی `dist` را به Pages می‌فرستد.
+- در `vite.config.ts` مقدار `base` برای بیلد تولیدی روی `/AZBio/` تنظیم شده است؛ محیط توسعه (`npm run dev`) همچنان روی ریشهٔ `http://localhost:5173` کار می‌کند.
+- برای اجرای محلی نسخهٔ تولیدی همان‌طور که روی Pages سرو می‌شود: `npm run build` و سپس `npm run preview` (آدرس `http://localhost:4173/AZBio/`).
+- برای انتشار دستی بدون تغییر کد، از تب **Actions** در گیت‌هاب ورک‌فلوی «Deploy to GitHub Pages» را با `Run workflow` اجرا کنید.
 
 ## امکانات
 
@@ -31,6 +42,7 @@ npm run build     # بررسی نوع‌ها + بیلد تولیدی
 
 ```text
 AZBio/
+├─ .github/workflows/deploy.yml   # ورک‌فلوی تست، بیلد و انتشار روی GitHub Pages
 ├─ index.html
 ├─ public/favicon.svg
 ├─ src/
@@ -62,7 +74,7 @@ AZBio/
 │     ├─ index.ts                 # خروجی یکجا
 │     ├─ engine.test.ts           # تست‌های پایه
 │     └─ engine-rules.test.ts     # تست‌های قاعده‌های موتور، مهار و صحنه‌ها
-├─ vite.config.ts
+├─ vite.config.ts                 # پلاگین React + base تولیدی برای GitHub Pages
 └─ vitest.config.ts
 ```
 
